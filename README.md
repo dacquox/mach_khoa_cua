@@ -32,4 +32,4 @@ Dự án xây dựng mạch khóa cửa sử dụng **ESP32**, cho phép mở c�
 
 ## Web quản lý khóa cửa
 
-ESP32 tự phát Wi-Fi **KhoaCuaVanTay** (mật khẩu mặc định **12345678**). Kết nối vào mạng này rồi mở **http://192.168.4.1** để xem số lượng/ID, thêm/xóa vân tay và đổi mật khẩu mở cửa. Không cần MQTT, Internet hay chạy máy chủ riêng. Xem [hướng dẫn](web/FINGERLOCK.md).
+ESP32 tự phát Wi-Fi **KhoaCuaVanTay** (mật khẩu mặc định **12345678**). Kết nối vào mạng này rồi mở **http://192.168.4.1** để xem số lượng/ID, thêm/xóa vân tay và đổi mật khẩu mở cửa. Không cần MQTT, Internet hay chạy máy chủ riêng. Xem [hướng dẫn](HUONG_DAN_WEB.md).
