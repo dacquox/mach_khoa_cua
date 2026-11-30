@@ -1,3 +1,4 @@
+﻿#include "../lib/WebControl/web-control.h"
 #include "../lib/Keypad/pad.h"
 #include "../lib/Lcd/lcd.h"
 #include "../lib/Fingerprint/fingerprint.h"
@@ -14,6 +15,8 @@ void setup()
     Relay_Init();
     Fingerprint_Init();
     Buzzer_Init();
+    Password_Init();
+    WebControl_Init();
 
     LCD_ShowWelcome();
     delay(500);
@@ -21,6 +24,8 @@ void setup()
 
 void loop() 
 {
+    WebControl_Loop();
+    if (WebControl_Busy()) { delay(5); return; }
     char key = Keypad_GetKey();
 
     // Khong quet van tay khi dang thao tac

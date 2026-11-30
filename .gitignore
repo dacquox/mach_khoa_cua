@@ -1,0 +1,7 @@
+﻿firmware/lib/WebControl/lock-config.h
+firmware/.pio/
+web/node_modules/
+web/.next/
+web/.env*
+!web/.env.example
+

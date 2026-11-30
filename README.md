@@ -1,4 +1,4 @@
-﻿# Mạch khóa cửa vân tay sử dụng ESP32
+# Mạch khóa cửa vân tay sử dụng ESP32
 
 Dự án xây dựng mạch khóa cửa sử dụng **ESP32**, cho phép mở cửa bằng vân tay đã đăng ký hoặc mật khẩu nhập trên bàn phím. ESP32 xử lý thông tin xác thực, điều khiển relay đóng/mở khóa và thông báo trạng thái qua màn hình LCD cùng còi buzzer.
 
@@ -29,3 +29,7 @@ Dự án xây dựng mạch khóa cửa sử dụng **ESP32**, cho phép mở c�
 2. **Mở bằng mật khẩu:** nhập đủ 4 chữ số trên bàn phím; hệ thống tự kiểm tra. Nhấn `*` để xóa ký tự vừa nhập.
 3. **Đăng ký vân tay:** nhấn `#`, chọn ID từ `1` đến `9`, sau đó quét cùng một ngón tay hai lần theo hướng dẫn trên LCD.
 4. **Xóa vân tay:** nhấn rồi thả nút xóa, chọn ID từ `1` đến `9` để xóa mẫu tương ứng.
+
+## Web quản lý khóa cửa
+
+ESP32 tự phát Wi-Fi **KhoaCuaVanTay** (mật khẩu mặc định **12345678**). Kết nối vào mạng này rồi mở **http://192.168.4.1** để xem số lượng/ID, thêm/xóa vân tay và đổi mật khẩu mở cửa. Không cần MQTT, Internet hay chạy máy chủ riêng. Xem [hướng dẫn](web/FINGERLOCK.md).

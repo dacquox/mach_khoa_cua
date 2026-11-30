@@ -18,4 +18,5 @@ bool Password_Check(String input);
 String Password_Get();
 
 void enterPassword(char key);
+bool Password_Set(String value);
 #endif

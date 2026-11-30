@@ -1,13 +1,26 @@
+﻿#include <Preferences.h>
 #include "password.h"
 
 String correctPassword = "1234";
 String inputPassword = "";
 
-void Password_Init()
-{
-    // Sau này load EEPROM ở đây
+void Password_Init() {
+    Preferences prefs;
+    if (prefs.begin("door-lock", true)) {
+        correctPassword = prefs.getString("pin", "1234");
+        prefs.end();
+    }
 }
-
+bool Password_Set(String value) {
+    if (value.length() != 4) return false;
+    for (unsigned int i=0; i<4; ++i) if (value[i]<'0' || value[i]>'9') return false;
+    Preferences prefs;
+    if (!prefs.begin("door-lock", false)) return false;
+    bool saved = prefs.putString("pin", value) > 0;
+    prefs.end();
+    if (saved) { correctPassword=value; inputPassword=""; }
+    return saved;
+}
 bool Password_Check(String input)
 {
     return (input == correctPassword);
@@ -25,7 +38,7 @@ void enterPassword(char key)
     {
         Buzzer_Beep(100);
         LCD_ShowEnterPassword();
-        // Xóa ký tự
+        // XÃ³a kÃ½ tá»±
         if (key == '*')
         {
             if (inputPassword.length() > 0)
@@ -35,7 +48,7 @@ void enterPassword(char key)
                 LCD_Print(0, 1, inputPassword);
             }
         }
-        // Nhập số
+        // Nháº­p sá»‘
         else if (key >= '0' && key <= '9')
         {
             inputPassword += key;
